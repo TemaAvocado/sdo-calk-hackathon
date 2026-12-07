@@ -1,0 +1,232 @@
+/* Метод «Оценивание по критериям»: форма с ползунками и редактор критериев. */
+
+/* ---------- Форма оценивания ---------- */
+.gradingform_sliders {
+    max-width: 900px;
+    margin: 8px 0 16px;
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid #e3e6ea;
+    border-radius: 12px;
+}
+.gradingform_sliders .gfs-title {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+.gradingform_sliders .gfs-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+.gradingform_sliders .gfs-row:nth-of-type(odd) {
+    background: #eef6ea;
+}
+.gradingform_sliders .gfs-row.gfs-haserror {
+    outline: 2px solid #e57373;
+}
+.gradingform_sliders .gfs-name {
+    flex: 1 1 260px;
+    margin: 0;
+}
+.gradingform_sliders .gfs-controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+}
+.gradingform_sliders .gfs-score {
+    display: inline-block;
+    width: 70px;
+    padding: 3px 6px;
+    font-weight: 600;
+    text-align: center;
+    color: #c0392b;
+    background: #fdf0ee;
+    border: 1px solid #f1c4bd;
+    border-radius: 6px;
+}
+.gradingform_sliders.gfs-readonly .gfs-score {
+    width: auto;
+    min-width: 52px;
+}
+.gradingform_sliders .gfs-row.gfs-filled .gfs-score {
+    color: #1e7e34;
+    background: #eef8f0;
+    border-color: #b7dfc1;
+}
+.gradingform_sliders .gfs-to {
+    font-size: .8rem;
+    color: #8a8f98;
+}
+.gradingform_sliders .gfs-max {
+    min-width: 42px;
+    padding: 3px 6px;
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: center;
+    color: #355ca7;
+    background: #eef2fb;
+    border: 1px solid #d5ddf3;
+    border-radius: 6px;
+}
+.gradingform_sliders .gfs-range {
+    width: 120px;
+    cursor: pointer;
+    accent-color: #355ca7;
+}
+.gradingform_sliders .gfs-range:disabled {
+    cursor: default;
+    opacity: .7;
+}
+
+/* Полоска заполнения в режиме просмотра (студент). */
+.gradingform_sliders .gfs-bar {
+    width: 120px;
+    height: 8px;
+    overflow: hidden;
+    background: #e9ecef;
+    border-radius: 4px;
+}
+.gradingform_sliders .gfs-bar-fill {
+    height: 100%;
+    background: #355ca7;
+    border-radius: 4px;
+}
+
+/* Итог, поле «Оценка из N», кнопки. */
+.gradingform_sliders .gfs-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #e3e6ea;
+}
+.gradingform_sliders .gfs-summary {
+    font-size: 1.05rem;
+}
+.gradingform_sliders .gfs-total-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #c0392b;
+}
+.gradingform_sliders.gfs-complete .gfs-total-value {
+    color: #1e7e34;
+}
+.gradingform_sliders .gfs-total-max {
+    padding: 2px 6px;
+    font-size: .9rem;
+    color: #355ca7;
+    background: #eef2fb;
+    border-radius: 6px;
+}
+.gradingform_sliders .gfs-percent-wrap {
+    font-size: .9rem;
+    color: #c0392b;
+}
+.gradingform_sliders .gfs-grade {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1d2125;
+}
+.gradingform_sliders .gfs-grade-label {
+    font-weight: 600;
+}
+.gradingform_sliders .gfs-grade-value {
+    min-width: 64px;
+    padding: 4px 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    color: #355ca7;
+    background: #eef2fb;
+    border: 1px solid #c9d4f0;
+    border-radius: 8px;
+}
+.gradingform_sliders .gfs-actions {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.gradingform_sliders .gfs-note {
+    margin-top: 10px;
+    font-size: .85rem;
+    color: #8a8f98;
+}
+
+/* Внутри задания форма без своей карточки. */
+.path-mod-assign .gradingform_sliders {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+.path-mod-assign .gradingform_sliders.gfs-editable .gfs-title {
+    display: none;
+}
+.path-mod-assign .gradingform_sliders .gfs-row {
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+.path-mod-assign .gradingform_sliders .gfs-footer {
+    margin-top: 8px;
+    padding-top: 12px;
+}
+
+/* ---------- Редактор критериев в форме задания ---------- */
+.gfs-editor {
+    width: 100%;
+    max-width: 860px;
+}
+.gfs-editor .gfs-ed-table {
+    margin-bottom: .5rem;
+}
+.gfs-editor .gfs-ed-table th {
+    font-weight: 600;
+    border-top: 0;
+}
+.gfs-editor .gfs-ed-table td,
+.gfs-editor .gfs-ed-table th {
+    padding: .35rem .4rem;
+    vertical-align: middle;
+}
+.gfs-editor .gfs-ed-num {
+    width: 2rem;
+    color: #6a737b;
+}
+.gfs-editor .gfs-ed-max,
+.gfs-editor .gfs-ed-step {
+    width: 90px;
+}
+.gfs-editor .gfs-ed-del {
+    font-size: 1.4rem;
+    line-height: 1;
+    text-decoration: none;
+}
+.gfs-editor .gfs-ed-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+.gfs-editor .gfs-ed-sumlabel {
+    font-weight: 600;
+}
+.gfs-editor .gfs-ed-sum {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #355ca7;
+}

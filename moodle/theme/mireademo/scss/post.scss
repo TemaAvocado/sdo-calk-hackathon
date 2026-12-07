@@ -1,0 +1,152 @@
+// ---------- Шапка как в СДО ----------
+.navbar.fixed-top {
+    height: $navbar-height;
+    background-color: $mirea-blue !important;
+    border-bottom: 0 !important;
+    box-shadow: none;
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+    }
+
+    .navbar-brand,
+    .site-name,
+    .nav-link,
+    .usermenu .login,
+    .usermenu .login a,
+    .popover-region-toggle .icon,
+    .btn-open .icon,
+    .usermenu .dropdown-toggle::after,
+    .editmode-switch-form label {
+        color: #fff !important;
+    }
+
+    .site-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -.01em;
+    }
+
+    // Небольшая метка, что это не боевой сайт.
+    .site-name::after {
+        content: "демо";
+        margin-left: .5rem;
+        padding: .05rem .4rem;
+        font-size: .6rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        vertical-align: middle;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, .6);
+        border-radius: 4px;
+    }
+
+    .primary-navigation .navigation .nav-link {
+        height: $navbar-height;
+        padding: 0 .5rem;
+        font-size: .95rem;
+        font-weight: 500;
+        border-top: 3px solid transparent;
+        border-bottom: 3px solid transparent;
+
+        &:hover,
+        &:focus {
+            background-color: rgba(255, 255, 255, .08);
+        }
+
+        &.active {
+            border-bottom-color: #fff;
+        }
+    }
+
+    // Стандартные пункты Moodle скрываем, вместо них пункты меню СДО (custommenuitems).
+    .primary-navigation li[data-key="home"],
+    .primary-navigation li[data-key="myhome"],
+    .primary-navigation li[data-key="mycourses"] {
+        display: none !important;
+    }
+
+    // Аватар: белый круг с инициалами.
+    .userinitials {
+        color: $mirea-blue;
+        background-color: #fff;
+        font-weight: 600;
+    }
+
+    .popover-region-toggle .count-container {
+        background-color: #e53935;
+    }
+}
+
+// ---------- Страницы ----------
+#page-header h1,
+.page-header-headings h1,
+#page-site-index h2 {
+    font-weight: 700;
+}
+
+.breadcrumb a {
+    color: $mirea-blue;
+}
+
+.secondary-navigation .nav-tabs .nav-link.active {
+    border-bottom-color: $mirea-blue;
+}
+
+.btn-primary {
+    background-color: $mirea-blue;
+    border-color: $mirea-blue;
+
+    &:hover,
+    &:focus {
+        background-color: $mirea-blue-dark;
+        border-color: $mirea-blue-dark;
+    }
+}
+
+.card,
+.block {
+    border-color: #dee2e6;
+}
+
+// ---------- Вкладка «Помощь по сайту» справа ----------
+.mirea-help-tab {
+    position: fixed;
+    right: 0;
+    bottom: 24px;
+    z-index: 1030;
+    padding: 18px 9px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: .95rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #fff !important;
+    text-decoration: none !important;
+    background: linear-gradient(to top left, #3cb44b 0, #3cb44b 14%, $mirea-help 14%);
+    border-radius: 0 14px 14px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+
+    &:hover {
+        filter: brightness(1.1);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .mirea-help-tab {
+        display: none;
+    }
+}
+
+// ---------- Окно оценивания задания ----------
+// Поле «Изменить пользователя»: текст не заезжает на стрелку.
+[data-region="user-selector"] {
+    input[type="text"],
+    .form-control,
+    .custom-select {
+        padding-right: 2rem !important;
+        text-overflow: ellipsis;
+    }
+}
